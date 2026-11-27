@@ -54,29 +54,6 @@ Historia to stos LIFO. Każdy ruch zapisuje nazwę ściany i kierunek. Pobieramy
 - src/style.css – wygląd
 - tests/rotation.test.js – testy jednostkowe
 
-## Testowanie
-
-`npm test` uruchamia testy matematyki (bez potrzeby instalowania Three.js). `npm run build` tworzy wersję produkcyjną w dist, `npm run preview` pozwala ją obejrzeć.
-
-Test ręczny: obróć każdą ścianę, sprawdź wybór myszą, wymieszaj i ułóż kostkę, sprawdź czy licznik wraca do zera oraz czy blokada przycisków działa podczas animacji.
-
-## GitHub
-
-Utwórz puste repozytorium na GitHub (bez dodatkowego README), następnie w terminalu projektu:
-
-```sh
-git init
-git add .
-git commit -m "Implement interactive Rubik cube"
-git branch -M main
-git remote add origin https://github.com/TWOJ_LOGIN/TWOJE_REPO.git
-git push -u origin main
-```
-
-Podmień adres na adres swojego repozytorium. Jeżeli Git wymaga konfiguracji, ustaw git config --global user.name i user.email. Nie dodawaj node_modules ani dist (są w .gitignore). Po npm install zachowaj wygenerowany package-lock.json w repozytorium.
-
-Opcjonalna publikacja: w repozytorium Settings > Pages > Source wybierz GitHub Actions. Dołączony workflow .github/workflows/pages.yml buduje projekt, uruchamia testy i publikuje dist. Po ustawieniu źródła uruchom workflow ręcznie w Actions, jeśli wcześniejszy przebieg się nie powiódł.
-
 ## Dokumentacja
 
 - https://threejs.org/docs/
