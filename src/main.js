@@ -20,7 +20,7 @@ function update(){
   for(const id of ['undo','solve']) $(id).disabled=busy||!history.length;
   $('count').textContent=history.length;$('history').textContent=history.notation()||'Brak ruchów';cube.highlight(face);
 }
-async function run(label,action){if(busy)return;busy=true;$('status').textContent=label;update();try{await action();$('status').textContent='Gotowe';}catch(error){console.error(error);$('status').textContent='Wystąpił błąd.';}finally{busy=false;update();}}
+async function run(label,action){if(busy)return;busy=true;$('status').textContent=label;update();try{await action();$('status').textContent='' ;}catch(error){console.error(error);$('status').textContent='Wystąpił błąd.';}finally{busy=false;update();}}
 async function move(f,d,duration=280){await cube.rotate(f,d,duration);history.push(f,d);update();}
 async function undo(duration=280){const m=history.last();if(!m)return;await cube.rotate(m.face,-m.direction,duration);history.pop();update();}
 $('cw').onclick=()=>run('Obracanie…',()=>move(face,1));
@@ -35,7 +35,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.cli
 renderer.domElement.addEventListener('pointerup',e=>{
   if(busy||!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>5||e.button!==0)return;
   const rect=renderer.domElement.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
-  camera.updateMatrixWorld();cube.group.updateMatrixWorld(true);raycaster.setFromCamera(pointer,camera); const hit=raycaster.intersectObjects(cube.group.children)[0];if(!hit?.face)return;
+  camera.updateMatrixWorld();cube.group.updateMatrixWorld(true);raycaster.setFromCamera(pointer,camera); const hit=raycaster.intersectObjects(cube.group.children, false)[0];if(!hit?.face)return;
   const n=hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
   const vector=[n.x,n.y,n.z]; const index=vector.reduce((best,v,i)=>Math.abs(v)>Math.abs(vector[best])?i:best,0);
   const layer=Math.sign(vector[index]);if(hit.object.userData.piece.position[index]!==layer)return;

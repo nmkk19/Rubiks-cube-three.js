@@ -1,3 +1,45 @@
 <!doctype html>
-<html lang="pl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Kostka Rubika 3D</title></head>
-<body><main><header><p class="eyebrow">THREE.JS / GRAFIKA 3D</p><h1>Kostka Rubika</h1><p>Wybierz ścianę, wykonaj ruch i odwróć historię.</p></header><div class="layout"><section id="viewport" aria-label="Kostka Rubika 3D"><div class="hint">Przeciągnij, aby obracać kamerę · kółko myszy: zoom</div></section><aside><h2>Sterowanie</h2><p>Kliknij kolorową powierzchnię kostki lub wybierz ścianę poniżej.</p><div id="faces" class="faces"></div><p id="selection"></p><div class="pair"><button id="ccw">↶ W lewo</button><button id="cw">↷ W prawo</button></div><button id="solve" class="primary">Ułóż kostkę</button><div class="pair"><button id="scramble">Wymieszaj</button><button id="undo">Cofnij ruch</button></div><button id="reset">Resetuj</button><hr><h2>Historia <span id="count">0</span></h2><div id="history">Brak ruchów</div><p id="status" role="status" aria-live="polite">Gotowe</p></aside></div></main><script type="module" src="/src/main.js"></script></body></html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kostka Rubika 3D</title>
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Kostka Rubika</h1>
+        </header>
+
+        <div class="layout">
+            <section id="viewport" aria-label="Kostka Rubika 3D">
+                <div class="hint">Przeciągnij, aby obracać kamerę · kółko myszy: zoom</div>
+                <p id="status" role="status" aria-live="polite"></p>
+            </section>
+
+            <aside>
+                <h2>Sterowanie</h2>
+                <p>Kliknij powierzchnię kostki lub wybierz ścianę poniżej.</p>
+                <div id="faces" class="faces"></div>
+                <p id="selection"></p>
+
+                <div class="pair">
+                    <button id="ccw">↶ W lewo</button>
+                    <button id="cw">↷ W prawo</button>
+                </div>
+                <button id="solve" class="primary">Ułóż kostkę</button>
+                <div class="pair">
+                    <button id="scramble">Wymieszaj</button>
+                    <button id="undo">Cofnij ruch</button>
+                </div>
+                <button id="reset">Resetuj</button>
+
+                <hr>
+                <h2>Historia <span id="count">0</span></h2>
+                <div id="history">Brak ruchów</div>
+            </aside>
+        </div>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
