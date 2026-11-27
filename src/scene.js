@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 export function createScene(container){
   const scene=new THREE.Scene();
-  scene.background=new THREE.Color(0x868686);
+  scene.background=new THREE.Color(0xa3a3a3);
   const camera=new THREE.PerspectiveCamera(42,1,0.1,100);
   camera.position.set(6,5,7);
   const renderer=new THREE.WebGLRenderer({antialias:true});

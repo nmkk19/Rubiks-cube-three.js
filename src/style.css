@@ -48,7 +48,7 @@ p {
     position: relative;
     height: 570px;
     overflow: hidden;
-    background: #868686;
+    background: #a3a3a3;
     border: 1px solid #bcbcbc;
     border-radius: 4px;
 }
@@ -63,7 +63,7 @@ canvas {
     right: 12px;
     bottom: 12px;
     left: 12px;
-    color: #c9c9c9;
+    color: #616161;
     font-size: 12px;
     text-align: center;
     pointer-events: none;
